@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="margin:0;background:#020617;color:white;font-family:sans-serif">
+
+<div style="padding:30px">
+  <h1>Amazon Dashboard (Live)</h1>
+
+  <h2>Sales Overview</h2>
+  <canvas id="salesChart"></canvas>
+
+  <h2 style="margin-top:40px">Top Products (30 Days)</h2>
+  <table border="1" cellpadding="10" style="border-collapse:collapse;width:100%">
+    <tr>
+      <th>ASIN</th>
+      <th>Units</th>
+      <th>Revenue</th>
+    </tr>
+    <tr>
+      <td>B0XXXX</td>
+      <td>1,240</td>
+      <td>$32,400</td>
+    </tr>
+    <tr>
+      <td>B0YYYY</td>
+      <td>980</td>
+      <td>$27,100</td>
+    </tr>
+  </table>
+</div>
+
+<script>
+const ctx = document.getElementById('salesChart');
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['Day 1','Day 2','Day 3','Day 4','Day 5'],
+    datasets: [{
+      label: 'Revenue',
+      data: [1200, 1900, 3000, 2500, 3200]
+    }]
+  }
+});
+</script>
+
+</body>
+</html>
